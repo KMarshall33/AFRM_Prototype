@@ -178,6 +178,143 @@ int main()
     checkFlight("Insufficient by 40 kg",
         400.0, -40.0, FuelStatus::Insufficient);
 
+    // Assignment 2: Verify the dynamic caution threshold.
+    auto checkDynamic = [&](std::string_view name,
+        double requiredFuel,
+        double margin,
+        const afrm::FuelPolicy& settings,
+        double expectedThreshold,
+        FuelStatus expectedStatus) {
+
+            const auto threshold =
+                afrm::calculateCautionThreshold(
+                    requiredFuel, settings);
+
+            bool passed = false;
+
+            if (threshold &&
+                std::isfinite(*threshold) &&
+                std::abs(*threshold - expectedThreshold) <= 1e-8) {
+
+                const auto status =
+                    afrm::classifyFuelStatus(margin, *threshold);
+
+                passed = status.has_value() &&
+                    *status == expectedStatus;
+            }
+
+            std::cout << (passed ? "PASS: " : "FAIL: ")
+                << name << '\n';
+
+            if (!passed) {
+                std::cerr << "  Expected threshold: "
+                    << expectedThreshold
+                    << ", expected status: "
+                    << afrm::fuelStatusToString(expectedStatus)
+                    << '\n';
+
+                ++failures;
+            }
+        };
+
+    // Normal and boundary cases.
+    checkDynamic("Original reference threshold",
+        440.0, 60.0, policy,
+        50.0, FuelStatus::Sufficient);
+
+    checkDynamic("Dynamic caution classification",
+        550.0, 54.0, policy,
+        55.0, FuelStatus::Caution);
+
+    checkDynamic("Exact dynamic boundary",
+        550.0, 55.0, policy,
+        55.0, FuelStatus::Sufficient);
+
+    checkDynamic("Below dynamic boundary",
+        550.0, 54.99, policy,
+        55.0, FuelStatus::Caution);
+
+    checkDynamic("Minimum threshold crossover",
+        500.0, 50.0, policy,
+        50.0, FuelStatus::Sufficient);
+
+    checkDynamic("Above threshold crossover",
+        501.0, 50.0, policy,
+        50.10, FuelStatus::Caution);
+
+    checkDynamic("Large fuel requirement",
+        1100.0, 80.0, policy,
+        110.0, FuelStatus::Caution);
+
+    checkDynamic("Insufficient precedence",
+        550.0, -1.0, policy,
+        55.0, FuelStatus::Insufficient);
+
+    // Verify that the caution percentage is configurable.
+    auto customPolicy = policy;
+    customPolicy.cautionFraction = 0.15;
+
+    checkDynamic("Custom caution percentage",
+        550.0, 60.0, customPolicy,
+        82.5, FuelStatus::Caution);
+
+    // Verify invalid parameter rejection.
+    auto checkInvalidThreshold = [&](std::string_view name,
+        double requiredFuel,
+        const afrm::FuelPolicy& settings) {
+
+            const auto actual =
+                afrm::calculateCautionThreshold(
+                    requiredFuel, settings);
+
+            const bool passed = !actual.has_value();
+
+            std::cout << (passed ? "PASS: " : "FAIL: ")
+                << name << '\n';
+
+            if (!passed) {
+                ++failures;
+            }
+        };
+
+    checkInvalidThreshold("Negative required fuel",
+        -1.0, policy);
+
+    checkInvalidThreshold("NaN required fuel",
+        std::numeric_limits<double>::quiet_NaN(),
+        policy);
+
+    checkInvalidThreshold("Infinite required fuel",
+        std::numeric_limits<double>::infinity(),
+        policy);
+
+    auto invalidPolicy = policy;
+    invalidPolicy.cautionFraction = -0.1;
+
+    checkInvalidThreshold("Negative caution percentage",
+        550.0, invalidPolicy);
+
+    invalidPolicy = policy;
+    invalidPolicy.cautionFraction =
+        std::numeric_limits<double>::quiet_NaN();
+
+    checkInvalidThreshold("NaN caution percentage",
+        550.0, invalidPolicy);
+
+    invalidPolicy = policy;
+    invalidPolicy.cautionThresholdKg = -50.0;
+
+    checkInvalidThreshold("Negative minimum threshold",
+        550.0, invalidPolicy);
+
+    invalidPolicy = policy;
+    invalidPolicy.cautionFraction = 2.0;
+
+    checkInvalidThreshold("Threshold calculation overflow",
+        std::numeric_limits<double>::max(),
+        invalidPolicy);
+
+
     // Verify conversion from enum to output text
     if (afrm::fuelStatusToString(FuelStatus::Insufficient)
         != "INSUFFICIENT" ||

@@ -3,6 +3,7 @@
 
 #include <optional>
 #include <string_view>
+#include "afrm/flight_data.h"
 
 namespace afrm {
 
@@ -11,6 +12,11 @@ namespace afrm {
         Caution,
         Sufficient
     };
+
+    std::optional<double> calculateCautionThreshold(
+        double totalRequiredFuelKg,
+        const FuelPolicy& policy
+    );
 
     std::optional<FuelStatus> classifyFuelStatus(
         double fuelMarginKg,

@@ -18,6 +18,7 @@ namespace afrm {
         double contingencyFraction{ 0.10 };
         double reserveFuelKg{ 200.0 };
         double cautionThresholdKg{ 50.0 };
+        double cautionFraction{ 0.10 };
     };
 
 } // namespace afrm
