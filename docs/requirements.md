@@ -24,10 +24,15 @@ using synthetic flight data. Not intended for operational use.
 
 ## Agreed Simulation Assumptions
 
+- Contingency: 10% of trip fuel
+- Reserve: 200 kg
 - Minimum caution threshold: 50 kg
 - Dynamic caution fraction: 10% of total required fuel
 - Effective caution threshold: max(50 kg, 10% of total required fuel)
 - The dynamic caution fraction is independent of the 10% trip-fuel contingency.
+- Constant groundspeed and fuel-burn rate
+- Simulated inputs only
+- No operational aviation use
 
 ## Classification Criteria
 
