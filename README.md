@@ -1,3 +1,24 @@
+# Aircraft Fuel and Range Management (AFRM)
+
+## Configuration-Controlled Versions
+
+| Version | Git tag | Description |
+|---|---|---|
+| 1.0.0 | `a2-baseline-v1.0.0` | Original fixed-threshold implementation |
+| 1.1.0 | `a2-reviewed-v1.1.0` | Reviewed dynamic-threshold implementation (CR-001) |
+
+## Engineering Documentation
+
+- [Requirements and traceability](docs/requirements.md)
+- [Original design](docs/AFRM_Design_Artefact_v2.drawio)
+- [Revised design](docs/AFRM_Design_Artefact_v3.drawio)
+- [Software failure impact assessment](docs/testing/failure_impact.md)
+- [Baseline verification](docs/testing/baseline_results.md)
+- [Debugging and performance assessment](docs/testing/diagnostics.md)
+- [Regression and performance results](docs/testing/regression_results.md)
+- [CR-001 change record](docs/changes/CR_001.md)
+- [REV-001 software review](docs/reviews/REV-001.md)
+
 ## Current Functionality
 
 The AFRM prototype processes simulated flight data from CSV files. It validates each record, calculates fuel requirements and theoretical planning range, then classifies the fuel margin as `INSUFFICIENT`, `CAUTION` or `SUFFICIENT`.
