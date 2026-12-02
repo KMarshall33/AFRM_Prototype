@@ -60,10 +60,26 @@ int main(int argc, char* argv[])
             return 1;
         }
 
+
+        // Calculate the effective caution threshold.
+        const auto cautionThreshold =
+            afrm::calculateCautionThreshold(
+                results.totalRequiredFuelKg,
+                policy
+            );
+
+        if (!cautionThreshold) {
+            std::cerr << "INVALID: Cannot calculate caution threshold for flight "
+                << flight.flightId << '\n';
+            return 1;
+        }
+
+        // Classify fuel margin using the dynamic threshold.
         const auto status = afrm::classifyFuelStatus(
             results.fuelMarginKg,
-            policy.cautionThresholdKg
+            *cautionThreshold
         );
+
 
         if (!status) {
             std::cerr << "INVALID: Cannot classify flight "
@@ -84,6 +100,9 @@ int main(int argc, char* argv[])
 
         std::cout << "  Required fuel: "
             << results.totalRequiredFuelKg << " kg\n";
+
+        std::cout << "  Caution threshold: "
+            << *cautionThreshold << " kg\n";
 
         std::cout << "  Destination balance: "
             << results.destinationBalanceKg << " kg\n";

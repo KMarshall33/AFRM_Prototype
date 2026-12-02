@@ -17,24 +17,25 @@ using synthetic flight data. Not intended for operational use.
 | FR05 | Calculate contingency | fuel_calculator.cpp | afrm_fuel_calculations |
 | FR06 | Calculate required fuel | fuel_calculator.cpp | afrm_fuel_calculations |
 | FR07 | Calculate fuel margin | fuel_calculator.cpp | afrm_fuel_calculations |
-| FR08 | Classify fuel status | fuel_status.cpp | afrm_fuel_status |
+| FR08 | Classify fuel status using the effective caution threshold | fuel_status.cpp | afrm_fuel_status, afrm_threshold_characterisation |
 | FR09 | Calculate planning range | fuel_calculator.cpp | afrm_fuel_calculations |
-| FR10 | Display results and errors | main.cpp | Manual and end-to-end checks |
+| FR10 | Display fuel results, effective caution threshold and errors | main.cpp | afrm_threshold_characterisation, end-to-end checks |
+| FR11 | Calculate the effective caution threshold using the greater of the configured minimum and the configured fraction of required fuel | fuel_status.cpp | afrm_fuel_status, afrm_threshold_characterisation |
 
 ## Agreed Simulation Assumptions
 
-- Contingency: 10% of trip fuel
-- Reserve: 200 kg
-- Caution threshold: 50 kg
-- Constant groundspeed and fuel-burn rate
-- Simulated inputs only
-- No operational aviation use
+- Minimum caution threshold: 50 kg
+- Dynamic caution fraction: 10% of total required fuel
+- Effective caution threshold: max(50 kg, 10% of total required fuel)
+- The dynamic caution fraction is independent of the 10% trip-fuel contingency.
 
 ## Classification Criteria
 
 - Margin below 0 kg: INSUFFICIENT
-- Margin from 0 kg to below 50 kg: CAUTION
-- Margin of 50 kg or above: SUFFICIENT
+- Margin from 0 kg to below the effective caution threshold: CAUTION
+- Margin at or above the effective caution threshold: SUFFICIENT
+
+These are fictional simulation criteria and not operational aviation fuel requirements.
 
 ## Known Limitations
 

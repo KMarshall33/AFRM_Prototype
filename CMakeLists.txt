@@ -132,6 +132,6 @@ add_test(
     COMMAND "${CMAKE_COMMAND}"
         "-DAFRM_EXE=$<TARGET_FILE:afrm>"
         "-DDATA_FILE=${CMAKE_CURRENT_SOURCE_DIR}/tests/data/threshold_scenarios.csv"
-        "-DPOLICY_MODE=fixed"
+        "-DPOLICY_MODE=dynamic"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_threshold_output.cmake"
 )

@@ -2,7 +2,7 @@
 
 The AFRM prototype processes simulated flight data from CSV files. It validates each record, calculates fuel requirements and theoretical planning range, then classifies the fuel margin as `INSUFFICIENT`, `CAUTION` or `SUFFICIENT`.
 
-The application uses a fictional fuel policy comprising a 10% trip-fuel contingency, a 200 kg reserve and a 50 kg caution threshold.
+The application uses a fictional fuel policy comprising a 10% trip-fuel contingency, a 200 kg reserve and a dynamic caution threshold. The effective caution threshold is the greater of 50 kg or 10% of total required fuel. This allows caution classification to vary according to the calculated fuel requirement while retaining the original insufficient-fuel boundary.
 
 **This is an educational prototype, not operational aviation software.**
 
@@ -39,6 +39,8 @@ If Visual Studio uses a different build directory, update the executable path ac
 The application displays a fuel assessment for each validated flight followed by the total number of processed flights.
 
 ## Automated Verification
+
+Assignment 2 extends the original CTest suite with requirements-based dynamic-threshold verification. The additional end-to-end test checks calculated fuel requirements, margins, effective caution thresholds and classifications across seven synthetic flights.
 
 Run the CTest suite from Developer PowerShell:
 
