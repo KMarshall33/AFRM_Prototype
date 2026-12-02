@@ -109,7 +109,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="single-flight" name="2 - Per-Flight Fuel Algorithm">
-    <mxGraphModel dx="1690" dy="1206" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="1890" math="0" shadow="0">
+    <mxGraphModel dx="861" dy="819" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="1890" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -263,7 +263,7 @@
         <mxCell id="vpABpY3WuEWTGc3inwkr-16" edge="1" parent="1" source="vpABpY3WuEWTGc3inwkr-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;fillColor=#dae8fc;strokeColor=#6c8ebf;" target="vpABpY3WuEWTGc3inwkr-3">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="vpABpY3WuEWTGc3inwkr-19" connectable="0" parent="vpABpY3WuEWTGc3inwkr-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontColor=light-dark(default, #adc4da);" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Yes&lt;/font&gt;" vertex="1">
+        <mxCell id="vpABpY3WuEWTGc3inwkr-19" connectable="0" parent="vpABpY3WuEWTGc3inwkr-16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;fontColor=light-dark(default, #adc4da);" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;No&lt;/font&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.069" y="-1" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>

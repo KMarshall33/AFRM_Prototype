@@ -49,3 +49,15 @@ These are fictional simulation criteria and not operational aviation fuel requir
 - No real-time aircraft data
 - No aircraft-specific performance modelling
 - No certification or operational assurance
+
+- Displayed numerical values are rounded to two decimal
+  places, while classification uses internal floating-point
+  precision. This may obscure differences close to
+  classification boundaries.
+
+- A calculation failure in a later flight may occur after
+  earlier flight results have been displayed.
+
+- The dynamic caution threshold uses fictional policy
+  parameters that have not been validated against
+  aircraft-specific operational requirements.

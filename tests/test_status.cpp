@@ -314,6 +314,54 @@ int main()
         std::numeric_limits<double>::max(),
         invalidPolicy);
 
+    // Additional coverage identified during CR-001 review.
+
+    // Closest representable values around the dynamic boundary.
+    checkDynamic("Immediately below dynamic threshold",
+        550.0, std::nextafter(55.0, 0.0), policy,
+        55.0, FuelStatus::Caution);
+
+    checkDynamic("Immediately above dynamic threshold",
+        550.0, std::nextafter(55.0, 100.0), policy,
+        55.0, FuelStatus::Sufficient);
+
+    // Verify the configurable minimum threshold.
+    auto customMinimum = policy;
+    customMinimum.cautionThresholdKg = 75.0;
+
+    checkDynamic("Custom minimum threshold",
+        550.0, 70.0, customMinimum,
+        75.0, FuelStatus::Caution);
+
+    // A zero fraction retains the configured minimum.
+    auto zeroFraction = policy;
+    zeroFraction.cautionFraction = 0.0;
+
+    checkDynamic("Zero caution fraction",
+        1100.0, 60.0, zeroFraction,
+        50.0, FuelStatus::Sufficient);
+
+    // Additional non-finite policy cases.
+    invalidPolicy = policy;
+    invalidPolicy.cautionFraction =
+        std::numeric_limits<double>::infinity();
+
+    checkInvalidThreshold("Infinite caution fraction",
+        550.0, invalidPolicy);
+
+    invalidPolicy = policy;
+    invalidPolicy.cautionThresholdKg =
+        std::numeric_limits<double>::quiet_NaN();
+
+    checkInvalidThreshold("NaN minimum threshold",
+        550.0, invalidPolicy);
+
+    invalidPolicy = policy;
+    invalidPolicy.cautionThresholdKg =
+        std::numeric_limits<double>::infinity();
+
+    checkInvalidThreshold("Infinite minimum threshold",
+        550.0, invalidPolicy);
 
     // Verify conversion from enum to output text
     if (afrm::fuelStatusToString(FuelStatus::Insufficient)
